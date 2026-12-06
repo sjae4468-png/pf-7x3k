@@ -692,7 +692,7 @@ nav .wrap button{z-index:1}
   <div class="pv-top"><b id="pvTitle"></b><span id="pvNum"></span><button type="button" class="pv-x" id="pvX" aria-label="닫기">✕</button></div>
   <div class="pv-main"><button type="button" class="pv-nav pv-prev" id="pvPrev" aria-label="이전 슬라이드">‹</button><img id="pvImg" alt=""><button type="button" class="pv-nav pv-next" id="pvNext" aria-label="다음 슬라이드">›</button></div>
   <div class="pv-thumbs" id="pvThumbs"></div>
-</div><div class="stills rv"><h3>연출 장면</h3><p class="props-lead">시나리오 연출을 위한 이미지 컷신을 발주할 때 제공하는 가이드 예시입니다. 보통은 가이드와 함께 레퍼런스 이미지를 AI로 생성하여 함께 제공합니다.</p><div class="sgrid" id="sgrid"></div></div><div class="cardband rv" aria-hidden="true"><div class="ctrack" id="ctrack"></div></div>
+</div><div class="stills rv"><h3>연출 장면</h3><p class="props-lead">시나리오 연출을 위한 이미지 컷신을 발주할 때 제공하는 가이드 예시입니다. 보통은 가이드와 함께 레퍼런스 이미지를 AI로 생성하여 함께 제공합니다.</p><div class="sgrid" id="sgrid"></div></div>
 </div></section>
 <div id="vid" role="dialog" aria-modal="true" aria-labelledby="vidT" hidden><div class="vh"><b id="vidT"></b><a id="vidYt" target="_blank" rel="noopener">유튜브에서 보기</a><button id="vidX">닫기</button></div><div class="vidbody"><div class="frame" id="vidF"></div><div class="vinfo" id="vidI"></div></div></div>
 
@@ -911,7 +911,7 @@ box.querySelectorAll('img').forEach((im,i)=>im.addEventListener('error',()=>{im.
 /* 연출 장면 스틸: 설명은 CAP에 채우면 표시된다 */
 const sg=document.getElementById('sgrid');
 if(sg)sg.innerHTML=SHOT.map(id=>`<figure class="st"><div class="si"><img src="img/${id}.jpg" alt="" loading="lazy"></div><figcaption>${CAP[id]?CAP[id].split('|').map(t=>`<p>${esc(t)}</p>`).join(''):'<p class="todo"></p>'}</figcaption></figure>`).join('');
-const ct=document.getElementById('ctrack');const cards=CARD.map(c=>`<figure><img src="img/${c}.webp" alt="" loading="lazy">${cap(c)?`<figcaption class="cap">${cap(c)}</figcaption>`:''}</figure>`).join('');ct.innerHTML=cards+cards;
+const ct=document.getElementById('ctrack');const cards=CARD.map(c=>`<figure><img src="img/${c}.webp" alt="" loading="lazy">${cap(c)?`<figcaption class="cap">${cap(c)}</figcaption>`:''}</figure>`).join('');if(ct)ct.innerHTML=cards+cards;
 
 const vid=document.getElementById('vid'),F=document.getElementById('vidF');let last=null;
 function closeVid(){vid.hidden=true;F.innerHTML='';document.body.style.overflow='';if(last)last.focus();}
