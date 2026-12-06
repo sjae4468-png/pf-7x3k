@@ -710,9 +710,6 @@ nav .wrap button{z-index:1}
       <div class="vn-cover" id="vnCover"><button type="button" id="vnStart">▶ 눌러서 시작</button><span id="vnLoad" hidden>불러오는 중… 0%</span></div>
     </div>
     <div class="vn-bar">
-      <button type="button" id="vnRe">처음부터</button>
-      <button type="button" id="vnMute" aria-pressed="false">소리 끄기</button>
-      <button type="button" id="vnFull">전체 화면</button>
       <span class="vn-credit">BGM: 魔王魂</span>
     </div>
     <p class="ai-how vn-tool-how">실제 자작 툴 실행 화면</p>
@@ -1637,13 +1634,13 @@ const $=id=>document.getElementById(id);
 function syncBtns(){const a=$('vnAuto'),s=$('vnSkip'),m=$('vnMute');if(a)a.setAttribute('aria-pressed',S.auto);if(s)s.setAttribute('aria-pressed',S.skip);if(m){m.setAttribute('aria-pressed',audio.muted);m.textContent=audio.muted?'소리 켜기':'소리 끄기';}}
 function toggleMute(){audio.muted=!audio.muted;syncBtns();}
 if($('vnPrev'))$('vnPrev').onclick=()=>{if(S.started)prev();};
-$('vnRe').onclick=()=>{if(S.started)restart();};
+if($('vnRe'))$('vnRe').onclick=()=>{if(S.started)restart();};
 if($('vnAuto'))$('vnAuto').onclick=()=>{if(S.started)setAuto(!S.auto);};
 if($('vnSkip'))$('vnSkip').onclick=()=>{if(S.started)setSkip(!S.skip);};
-$('vnMute').onclick=toggleMute;
+if($('vnMute'))$('vnMute').onclick=toggleMute;
 const fsBtn=$('vnFull'),stageEl=$('vnStage');
-if(!(stageEl.requestFullscreen||stageEl.webkitRequestFullscreen)||document.fullscreenEnabled===false)fsBtn.hidden=true;
-fsBtn.onclick=()=>{if(document.fullscreenElement){document.exitFullscreen();return;}(stageEl.requestFullscreen||stageEl.webkitRequestFullscreen).call(stageEl).catch(()=>{fsBtn.hidden=true;});};
+if(fsBtn){if(!(stageEl.requestFullscreen||stageEl.webkitRequestFullscreen)||document.fullscreenEnabled===false)fsBtn.hidden=true;
+fsBtn.onclick=()=>{if(document.fullscreenElement){document.exitFullscreen();return;}(stageEl.requestFullscreen||stageEl.webkitRequestFullscreen).call(stageEl).catch(()=>{fsBtn.hidden=true;});};}
 
 /* 화면 밖으로 나가면 소리를 줄이고 오토·스킵을 멈춤 */
 new IntersectionObserver(es=>es.forEach(x=>{setAudioVis(x.isIntersecting?1:0);if(!x.isIntersecting){if(S.skip)setSkip(false);}}),{threshold:.15}).observe(root);
